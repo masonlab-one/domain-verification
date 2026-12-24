@@ -104,9 +104,10 @@ public sealed class DomainVerifier(IOptions<DomainVerificationOptions> options, 
             return DomainVerificationOutcome.NotFound;
         }
 
-        var expected = tokens.Select(token => Encoding.ASCII.GetBytes(token.Trim())).ToArray();
+        // UTF-8 keeps every character distinct; ASCII would turn each non-ASCII one into '?'.
+        var expected = tokens.Select(token => Encoding.UTF8.GetBytes(token.Trim())).ToArray();
         return records.Values
-            .Select(value => Encoding.ASCII.GetBytes(value.Trim()))
+            .Select(value => Encoding.UTF8.GetBytes(value.Trim()))
             .Any(actual => expected.Any(token => CryptographicOperations.FixedTimeEquals(actual, token)))
             ? DomainVerificationOutcome.Verified
             : DomainVerificationOutcome.Mismatch;

@@ -109,6 +109,17 @@ public sealed class DomainVerifierTests
     }
 
     [Fact]
+    public async Task Different_non_ascii_tokens_of_the_same_length_do_not_match()
+    {
+        var verifier = Verifier();
+        var cancellation = TestContext.Current.CancellationToken;
+        dns.Answers["_acme-challenge.contoso.com"] = TxtRecords.Found(["абвг"]);
+
+        Assert.Equal(DomainVerificationOutcome.Mismatch, await verifier.CheckAnyTokenAsync("contoso.com", ["ключ"], cancellation));
+        Assert.Equal(DomainVerificationOutcome.Verified, await verifier.CheckAnyTokenAsync("contoso.com", ["абвг"], cancellation));
+    }
+
+    [Fact]
     public async Task A_domain_check_refuses_bad_input_and_passes_reserved_names_when_accepted()
     {
         var cancellation = TestContext.Current.CancellationToken;
