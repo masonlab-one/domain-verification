@@ -1,0 +1,56 @@
+#nullable enable
+MasonLab.DomainVerification.DnsClientTxtRecordLookup
+MasonLab.DomainVerification.DnsClientTxtRecordLookup.DnsClientTxtRecordLookup(DnsClient.ILookupClient! client) -> void
+MasonLab.DomainVerification.DnsClientTxtRecordLookup.LookupAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DomainVerification.TxtRecords!>!
+MasonLab.DomainVerification.DomainChallenge
+MasonLab.DomainVerification.DomainChallenge.<Clone>$() -> MasonLab.DomainVerification.DomainChallenge!
+MasonLab.DomainVerification.DomainChallenge.Deconstruct(out string! Domain, out string! RecordName, out string! Token, out System.DateTimeOffset ExpiresAt) -> void
+MasonLab.DomainVerification.DomainChallenge.Domain.get -> string!
+MasonLab.DomainVerification.DomainChallenge.Domain.init -> void
+MasonLab.DomainVerification.DomainChallenge.DomainChallenge(string! Domain, string! RecordName, string! Token, System.DateTimeOffset ExpiresAt) -> void
+MasonLab.DomainVerification.DomainChallenge.Equals(MasonLab.DomainVerification.DomainChallenge? other) -> bool
+MasonLab.DomainVerification.DomainChallenge.ExpiresAt.get -> System.DateTimeOffset
+MasonLab.DomainVerification.DomainChallenge.ExpiresAt.init -> void
+MasonLab.DomainVerification.DomainChallenge.RecordName.get -> string!
+MasonLab.DomainVerification.DomainChallenge.RecordName.init -> void
+MasonLab.DomainVerification.DomainChallenge.Token.get -> string!
+MasonLab.DomainVerification.DomainChallenge.Token.init -> void
+MasonLab.DomainVerification.DomainNames
+MasonLab.DomainVerification.DomainVerificationOptions
+MasonLab.DomainVerification.DomainVerificationOptions.AcceptReservedNames.get -> bool
+MasonLab.DomainVerification.DomainVerificationOptions.AcceptReservedNames.set -> void
+MasonLab.DomainVerification.DomainVerificationOptions.DomainVerificationOptions() -> void
+MasonLab.DomainVerification.DomainVerificationOptions.RecordPrefix.get -> string!
+MasonLab.DomainVerification.DomainVerificationOptions.RecordPrefix.set -> void
+MasonLab.DomainVerification.DomainVerificationOptions.TokenLifetime.get -> System.TimeSpan
+MasonLab.DomainVerification.DomainVerificationOptions.TokenLifetime.set -> void
+MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerificationOutcome.Expired = 1 -> MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerificationOutcome.LookupFailed = 4 -> MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerificationOutcome.Mismatch = 3 -> MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerificationOutcome.NotFound = 2 -> MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerificationOutcome.Verified = 0 -> MasonLab.DomainVerification.DomainVerificationOutcome
+MasonLab.DomainVerification.DomainVerifier
+MasonLab.DomainVerification.DomainVerifier.CheckAnyTokenAsync(string! domain, System.Collections.Generic.IReadOnlyCollection<string!>! tokens, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DomainVerification.DomainVerificationOutcome>!
+MasonLab.DomainVerification.DomainVerifier.CheckRecordAsync(MasonLab.DomainVerification.DomainChallenge! challenge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DomainVerification.DomainVerificationOutcome>!
+MasonLab.DomainVerification.DomainVerifier.CreateChallenge(string! domain) -> MasonLab.DomainVerification.DomainChallenge!
+MasonLab.DomainVerification.DomainVerifier.DomainVerifier(Microsoft.Extensions.Options.IOptions<MasonLab.DomainVerification.DomainVerificationOptions!>! options, MasonLab.DomainVerification.ITxtRecordLookup! lookup, System.TimeProvider! timeProvider) -> void
+MasonLab.DomainVerification.DomainVerifier.RecordName(string! domain) -> string!
+MasonLab.DomainVerification.DomainVerifier.VerifyAsync(MasonLab.DomainVerification.DomainChallenge! challenge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DomainVerification.DomainVerificationOutcome>!
+MasonLab.DomainVerification.ITxtRecordLookup
+MasonLab.DomainVerification.ITxtRecordLookup.LookupAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.DomainVerification.TxtRecords!>!
+MasonLab.DomainVerification.TxtRecords
+MasonLab.DomainVerification.TxtRecords.Succeeded.get -> bool
+MasonLab.DomainVerification.TxtRecords.Values.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Microsoft.Extensions.DependencyInjection.DomainVerificationServiceCollectionExtensions
+const MasonLab.DomainVerification.DomainVerificationOptions.DomainItself = "@" -> string!
+override MasonLab.DomainVerification.DomainChallenge.Equals(object? obj) -> bool
+override MasonLab.DomainVerification.DomainChallenge.GetHashCode() -> int
+override MasonLab.DomainVerification.DomainChallenge.ToString() -> string!
+static MasonLab.DomainVerification.DomainChallenge.operator !=(MasonLab.DomainVerification.DomainChallenge? left, MasonLab.DomainVerification.DomainChallenge? right) -> bool
+static MasonLab.DomainVerification.DomainChallenge.operator ==(MasonLab.DomainVerification.DomainChallenge? left, MasonLab.DomainVerification.DomainChallenge? right) -> bool
+static MasonLab.DomainVerification.DomainNames.IsReserved(string? domain) -> bool
+static MasonLab.DomainVerification.DomainNames.TryNormalize(string? input, out string? domain) -> bool
+static MasonLab.DomainVerification.TxtRecords.Failed.get -> MasonLab.DomainVerification.TxtRecords!
+static MasonLab.DomainVerification.TxtRecords.Found(System.Collections.Generic.IEnumerable<string!>! values) -> MasonLab.DomainVerification.TxtRecords!
+static Microsoft.Extensions.DependencyInjection.DomainVerificationServiceCollectionExtensions.AddDomainVerification(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.DomainVerification.DomainVerificationOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

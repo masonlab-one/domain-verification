@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.DomainVerification</PackageId>
+    <Description>Prove a customer controls a domain with a DNS TXT record: issue a random token under your own _name-challenge label, check it with a fresh DNS lookup, re-check later, and let the RFC 2606 and RFC 6761 example names pass in development. For custom domains, SSO domain claims and sender domains in multi-tenant apps.</Description>
+    <PackageTags>dns;domain-verification;domain-ownership;txt-record;custom-domains;saas;multi-tenant;sso</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DnsClient" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.DomainVerification.Tests" />
+  </ItemGroup>
+</Project>
