@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.DomainVerification/MasonLab.DomainVerification.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.DomainVerification.Tests/MasonLab.DomainVerification.Tests.csproj" />
+  </Folder>
+</Solution>
