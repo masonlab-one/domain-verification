@@ -7,6 +7,8 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
 ### Fixed
 - Tokens are compared as UTF-8, not ASCII. ASCII turned every non-ASCII character into `?`, so two different
   non-ASCII tokens of the same length matched. Tokens from `CreateChallenge` were never affected.
