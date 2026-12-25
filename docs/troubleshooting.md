@@ -13,7 +13,7 @@ _Step 6 of 6 in the [reading order](README.md#reading-order)._
 ## The result is `Mismatch`
 
 A record exists at the name but holds another value: a typo, quotes copied into the value, or the token from an
-earlier attempt. The comparison trims spaces but is otherwise exact.
+earlier attempt. The comparison trims spaces but is otherwise exact, character for character, including non-ASCII ones.
 
 ## The result is `LookupFailed`
 
